@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/ZaydZaidan/Codex---Opencode-Connector/tree/main/docs
+    about: Installation, configuration, workflows, troubleshooting, and the MCP tool reference.
+  - name: Security report
+    url: https://github.com/ZaydZaidan/Codex---Opencode-Connector/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue.
+  - name: Questions and support
+    url: https://github.com/ZaydZaidan/Codex---Opencode-Connector/blob/main/SUPPORT.md
+    about: Where to ask and what diagnostics to include.

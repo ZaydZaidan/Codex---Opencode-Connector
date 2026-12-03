@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Codex × OpenCode Connector"
+abstract: "A local MCP server that lets Codex delegate coding tasks to OpenCode workers with isolated Git worktrees, durable jobs, and explicit verification."
+type: software
+authors:
+  - family-names: Zaidan
+    given-names: Zayd
+  - name: "Codex × OpenCode Connector contributors"
+repository-code: "https://github.com/ZaydZaidan/Codex---Opencode-Connector"
+url: "https://github.com/ZaydZaidan/Codex---Opencode-Connector"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-03"
+keywords:
+  - codex
+  - opencode
+  - mcp
+  - model-context-protocol
+  - coding-agent
+  - orchestration
+  - git-worktree

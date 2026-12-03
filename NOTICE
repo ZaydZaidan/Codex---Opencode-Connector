@@ -1,0 +1,15 @@
+This project contains code derived from:
+
+  github.com/pradhankukiran/codex-opencode-executor
+  https://github.com/pradhankukiran/codex-opencode-executor
+
+and from:
+
+  github.com/go-faster/gooners
+  https://github.com/go-faster/gooners/tree/main/cmd/opencode-handoff-mcp
+  Copyright (c) 2026 go-faster
+  Licensed under the MIT License included in this distribution.
+
+Modifications in this repository include OpenCode v2 API compatibility,
+cross-version fallbacks, documentation, install tooling, and community
+packaging. See the git history for details.

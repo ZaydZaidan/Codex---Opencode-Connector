@@ -1,0 +1,27 @@
+# Full Codex MCP configuration for Codex × OpenCode Connector.
+#
+# Copy the section you need into ~/.codex/config.toml.
+# Use an absolute path for `command`.
+
+[mcp_servers.codex-opencode-executor]
+command = "/absolute/path/to/codex-opencode-executor"
+startup_timeout_sec = 20
+tool_timeout_sec = 900
+
+[mcp_servers.codex-opencode-executor.env]
+OPENCODE_MODE = "local"
+CODEX_OPENCODE_EXECUTOR_DEFAULT_MODEL = "opencode-go/deepseek-v4.1-flash"
+CODEX_OPENCODE_EXECUTOR_DEFAULT_AGENT = "build"
+CODEX_OPENCODE_EXECUTOR_PERMISSION_MODE = "inherit"
+CODEX_OPENCODE_EXECUTOR_ISOLATION_MODE = "auto"
+CODEX_OPENCODE_EXECUTOR_TOOLSET = "full"
+
+# Optional: pin state locations instead of the platform cache directory.
+# CODEX_OPENCODE_EXECUTOR_STATE_DIR = "/home/you/.local/state/codex-opencode/jobs"
+# CODEX_OPENCODE_EXECUTOR_WORKSPACE_STATE_DIR = "/home/you/.local/state/codex-opencode/workspaces"
+# CODEX_OPENCODE_EXECUTOR_WORKTREE_DIR = "/home/you/.local/state/codex-opencode/worktrees"
+
+# Optional: remote OpenCode server instead of a managed local process.
+# OPENCODE_MODE = "remote"
+# OPENCODE_URL = "http://127.0.0.1:4096"
+# OPENCODE_PASSWORD = "choose-a-strong-password"
