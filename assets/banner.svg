@@ -1,116 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">Codex × OpenCode Connector</title>
-  <desc id="desc">A dark banner showing Codex as orchestrator connected over MCP to an OpenCode worker with isolated worktrees and verification.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Codex × OpenCode Connector — Orchestrator and Worker</title>
+  <desc id="desc">The OpenAI logo labeled Codex Orchestrator on the left, connected over MCP to the OpenCode logo labeled OpenCode Worker on the right.</desc>
 
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="520" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#07080A"/>
-      <stop offset="0.55" stop-color="#0B0D11"/>
-      <stop offset="1" stop-color="#10131A"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06070A"/>
+      <stop offset="0.5" stop-color="#0A0C11"/>
+      <stop offset="1" stop-color="#0E1118"/>
     </linearGradient>
-    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientTransform="translate(260 120) rotate(32) scale(620 420)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#22D3EE" stop-opacity="0.16"/>
+    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientTransform="translate(420 260) rotate(20) scale(460 340)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" stop-opacity="0.10"/>
       <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientTransform="translate(1320 420) rotate(-28) scale(680 460)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#A78BFA" stop-opacity="0.14"/>
+    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientTransform="translate(1180 300) rotate(-20) scale(460 340)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA" stop-opacity="0.10"/>
       <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="title" x1="70" y1="150" x2="720" y2="390" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F8FAFC"/>
-      <stop offset="0.55" stop-color="#E2E8F0"/>
-      <stop offset="1" stop-color="#94A3B8"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="72" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#22D3EE"/>
-      <stop offset="0.55" stop-color="#818CF8"/>
-      <stop offset="1" stop-color="#C084FC"/>
-    </linearGradient>
-    <linearGradient id="card" x1="840" y1="150" x2="1530" y2="440" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#141821"/>
-      <stop offset="1" stop-color="#0C0F15"/>
-    </linearGradient>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" stroke="#FFFFFF" stroke-opacity="0.035"/>
+      <path d="M40 0H0V40" stroke="#FFFFFF" stroke-opacity="0.028"/>
     </pattern>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="18"/>
-    </filter>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#818CF8" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+    </linearGradient>
   </defs>
 
-  <rect width="1600" height="520" fill="url(#bg)"/>
-  <rect width="1600" height="520" fill="url(#grid)"/>
-  <rect width="1600" height="520" fill="url(#glowA)"/>
-  <rect width="1600" height="520" fill="url(#glowB)"/>
-
-  <!-- top hairline -->
+  <rect width="1600" height="640" fill="url(#bg)"/>
+  <rect width="1600" height="640" fill="url(#grid)"/>
+  <rect width="1600" height="640" fill="url(#glowLeft)"/>
+  <rect width="1600" height="640" fill="url(#glowRight)"/>
   <path d="M0 0.5H1600" stroke="#FFFFFF" stroke-opacity="0.08"/>
 
-  <!-- left rail -->
-  <rect x="64" y="64" width="3" height="392" rx="1.5" fill="url(#accent)" opacity="0.9"/>
-  <text x="88" y="92" fill="#67E8F9" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="14" letter-spacing="3.2">MCP · ORCHESTRATOR / WORKER</text>
-
-  <!-- title -->
-  <text x="86" y="190" fill="url(#title)" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-4">Codex ×</text>
-  <text x="86" y="282" fill="url(#title)" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-4">OpenCode</text>
-  <text x="86" y="374" fill="url(#title)" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-4">Connector</text>
-
-  <text x="90" y="430" fill="#94A3B8" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="19" letter-spacing="0.2">Real coding workers for Codex — isolated worktrees,</text>
-  <text x="90" y="458" fill="#94A3B8" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="19" letter-spacing="0.2">explicit verification, reviewable handoffs.</text>
-
-  <!-- connection -->
-  <path d="M704 260H820" stroke="#22D3EE" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="5 7"/>
-  <circle cx="704" cy="260" r="4" fill="#22D3EE"/>
-  <circle cx="820" cy="260" r="4" fill="#818CF8"/>
-  <rect x="728" y="232" width="68" height="24" rx="12" fill="#0B1220" stroke="#22D3EE" stroke-opacity="0.35"/>
-  <text x="762" y="248" text-anchor="middle" fill="#67E8F9" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11" letter-spacing="1.6">MCP</text>
-
-  <!-- terminal card glow -->
-  <rect x="844" y="138" width="700" height="310" rx="22" fill="#22D3EE" opacity="0.08" filter="url(#soft)"/>
-
-  <!-- terminal card -->
-  <rect x="836" y="118" width="700" height="310" rx="18" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.10"/>
-  <path d="M836 150C836 132.327 850.327 118 868 118H1504C1521.67 118 1536 132.327 1536 150V172H836V150Z" fill="#FFFFFF" fill-opacity="0.025"/>
-  <circle cx="866" cy="144" r="5.5" fill="#F87171" fill-opacity="0.9"/>
-  <circle cx="886" cy="144" r="5.5" fill="#FBBF24" fill-opacity="0.9"/>
-  <circle cx="906" cy="144" r="5.5" fill="#34D399" fill-opacity="0.9"/>
-  <text x="1136" y="149" text-anchor="middle" fill="#64748B" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11" letter-spacing="1.4">codex-opencode-executor</text>
-
-  <!-- terminal lines -->
-  <g font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="15">
-    <text x="870" y="208" fill="#64748B">$</text>
-    <text x="892" y="208" fill="#E2E8F0">handoff_health</text>
-    <text x="1043" y="208" fill="#34D399">✓ reachable</text>
-
-    <text x="870" y="244" fill="#64748B">$</text>
-    <text x="892" y="244" fill="#E2E8F0">handoff_execute</text>
-    <text x="1046" y="244" fill="#67E8F9">worker · deepseek-v4.1</text>
-
-    <text x="892" y="278" fill="#94A3B8">worktree</text>
-    <text x="1004" y="278" fill="#E2E8F0">isolated</text>
-    <text x="1104" y="278" fill="#94A3B8">branch</text>
-    <text x="1174" y="278" fill="#E2E8F0">codex/worker-01</text>
-
-    <text x="892" y="312" fill="#94A3B8">changes</text>
-    <text x="1004" y="312" fill="#E2E8F0">2 files · 1 commit</text>
-    <text x="1198" y="312" fill="#34D399">✓ done</text>
-
-    <text x="870" y="348" fill="#64748B">$</text>
-    <text x="892" y="348" fill="#E2E8F0">handoff_verify</text>
-    <text x="1039" y="348" fill="#FBBF24">node --test</text>
-    <text x="1157" y="348" fill="#34D399">✓ passed</text>
-
-    <text x="870" y="384" fill="#64748B">$</text>
-    <text x="892" y="384" fill="#E2E8F0">handoff_diff</text>
-    <text x="1019" y="384" fill="#94A3B8">+12 −0</text>
-    <text x="1110" y="384" fill="#A78BFA">ready for review</text>
+  <!-- left: Codex / orchestrator -->
+  <rect x="320" y="140" width="240" height="240" rx="32" fill="#0E1219" stroke="#22D3EE" stroke-opacity="0.24"/>
+  <path d="M352 140H528" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(377.5 197.5) scale(5.2)" fill="#F8FAFC">
+    <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
   </g>
 
-  <!-- corner marks -->
-  <path d="M1536 88V64H1512" stroke="#FFFFFF" stroke-opacity="0.18"/>
-  <path d="M836 88V64H860" stroke="#FFFFFF" stroke-opacity="0.18"/>
+  <text x="440" y="440" text-anchor="middle" fill="#F8FAFC" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" letter-spacing="-0.6">Codex</text>
+  <text x="440" y="474" text-anchor="middle" fill="#67E8F9" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="13" letter-spacing="3.4">ORCHESTRATOR</text>
 
-  <!-- bottom meta -->
-  <text x="90" y="500" fill="#475569" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11" letter-spacing="2">MIT · GO 1.26+ · OPENCODE V2 · CODEX CLI</text>
-  <text x="1512" y="500" text-anchor="end" fill="#475569" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11" letter-spacing="2">NO AUTO-MERGE</text>
+  <!-- center connector -->
+  <text x="800" y="286" text-anchor="middle" fill="#64748B" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="64" font-weight="300">×</text>
+  <rect x="752" y="312" width="96" height="30" rx="15" fill="#0B1220" stroke="#22D3EE" stroke-opacity="0.35"/>
+  <text x="800" y="332" text-anchor="middle" fill="#67E8F9" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="11" letter-spacing="2.2">MCP</text>
+
+  <!-- right: OpenCode / worker -->
+  <rect x="1040" y="140" width="240" height="240" rx="32" fill="#0E1219" stroke="#A78BFA" stroke-opacity="0.24"/>
+  <path d="M1072 140H1248" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(1100 185) scale(0.5)">
+    <path d="M0 0H240V60H0V0Z" fill="#F8FAFC"/>
+    <path d="M0 240H240V300H0V240Z" fill="#F8FAFC"/>
+    <path d="M0 60H60V240H0V60Z" fill="#F8FAFC"/>
+    <path d="M180 60H240V240H180V60Z" fill="#F8FAFC"/>
+    <path d="M60 120H180V240H60V120Z" fill="#A78BFA"/>
+  </g>
+
+  <text x="1160" y="440" text-anchor="middle" fill="#F8FAFC" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" letter-spacing="-0.6">OpenCode</text>
+  <text x="1160" y="474" text-anchor="middle" fill="#C4B5FD" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="13" letter-spacing="3.4">WORKER</text>
+
+  <!-- bottom wordmark -->
+  <path d="M560 510H1040" stroke="url(#accentLine)" stroke-width="1"/>
+  <text x="800" y="550" text-anchor="middle" fill="#94A3B8" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="500" letter-spacing="0.2">Codex × OpenCode Connector</text>
+  <text x="800" y="574" text-anchor="middle" fill="#475569" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="10" letter-spacing="2.6">ISOLATED WORKTREES · VERIFIABLE HANDOFFS</text>
 </svg>
