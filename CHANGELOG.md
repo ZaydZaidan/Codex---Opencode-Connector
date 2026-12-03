@@ -7,50 +7,57 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Added
+Nothing yet.
 
-- Community documentation set: installation, quick start, configuration,
-  architecture, MCP tool reference, workflows, model routing, security,
-  compatibility, troubleshooting, FAQ, and development guides.
-- CI, release workflow, issue templates, and pull request template.
-- `scripts/install.sh` and `scripts/verify-install.py`.
-- Peak/off-peak worker model selector and orchestrator `AGENTS.md` snippet.
-
-### Fixed
-
-- OpenCode v2 compatibility:
-  - `/api/info` health fallback when `/global/health` serves HTML
-  - v2 session create, prompt, message pagination, wait, and interrupt
-  - shared basic-auth password with the managed local server
-  - idle-message completion detection
-  - model catalogue warm-up and provider derivation
-  - v2 permission reply (`decision`) with legacy `reply` fallback
-- Avoid declaring async prompts done before the worker starts.
-- Treat missing question endpoints as "no pending questions".
-
-### Changed
-
-- Documentation rewritten for community use.
-- Repository packaged as a standalone source distribution with tests.
+## [0.2.0] - 2026-12-03
 
 ### Performance
 
 - Replaced 100 ms message polling with OpenCode's session wait endpoint.
-  Connector CPU per handoff dropped from ~0.94 s to ~0.02 s in a measured run.
+  In a measured handoff, connector CPU dropped from `0.94 s` to `0.02 s`
+  (~47× absolute; ~20× normalized for wall time).
 - Added a no-timeout long-poll client for wait requests.
-- Added `scripts/bench-mcp.py` and a performance guide.
+- Kept the legacy polling path as a fallback for older servers and tests.
+- Added `scripts/bench-mcp.py` and `docs/performance.md`.
+
+### Changed
+
+- Simplified the banner to the Codex/OpenCode orchestrator/worker concept.
+- Added an FAQ entry explaining why Go is a better fit than a Rust rewrite for
+  this I/O-bound control plane.
 
 ## [0.1.0] - 2026-12-03
 
 ### Added
 
-- Initial community packaging of the Codex ↔ OpenCode connector.
+- Initial community release of the Codex ↔ OpenCode connector.
 - Local and remote OpenCode server modes.
-- MCP tools for health, models, sessions, handoffs, review, verification, and
-  cleanup.
-- Git worktree isolation and explicit verification.
+- 16 MCP tools: health, agents, models, sessions, create, fire, execute, check,
+  review, cancel, workspace, diff, verify, cleanup, permission reply, and
+  question reply.
+- Git worktree isolation with explicit verification.
 - Durable job state and restart recovery.
+- OpenCode v2 API compatibility with legacy v1 fallbacks.
 - Full and core toolsets.
+- Documentation set: installation, quick start, configuration, architecture,
+  MCP tool reference, workflows, model routing, security, compatibility,
+  troubleshooting, FAQ, development, and performance.
+- CI, release workflow, issue templates, pull request template, and CODEOWNERS.
+- Install and MCP verification scripts.
+- Peak/off-peak worker model selector and `AGENTS.md` orchestrator rules.
+- English and Indonesian READMEs.
+- MIT license and upstream attribution.
 
-[Unreleased]: https://github.com/ZaydZaidan/Codex---Opencode-Connector/compare/v0.1.0...HEAD
+### Fixed
+
+- OpenCode v2 health checks when `/global/health` serves the web UI.
+- v2 session create, prompt, paginated messages, wait, and interrupt.
+- Shared basic-auth password with the managed local server.
+- Idle-message completion detection.
+- Model catalogue warm-up and provider derivation.
+- v2 permission reply (`decision`) with legacy `reply` fallback.
+- Missing question endpoints treated as "no pending questions".
+
+[Unreleased]: https://github.com/ZaydZaidan/Codex---Opencode-Connector/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ZaydZaidan/Codex---Opencode-Connector/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ZaydZaidan/Codex---Opencode-Connector/releases/tag/v0.1.0
