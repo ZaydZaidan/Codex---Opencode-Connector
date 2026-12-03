@@ -71,3 +71,30 @@ jobs:
             dist/*.zip
             dist/*.sha256
           generate_release_notes: ${{ matrix.goos == 'linux' && matrix.goarch == 'amd64' }}
+
+  checksums:
+    name: Combined SHA256SUMS
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download release archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          gh release download "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --pattern '*.tar.gz' \
+            --pattern '*.zip' \
+            --dir dist
+      - name: Generate and upload checksums
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist
+          sha256sum *.tar.gz *.zip > SHA256SUMS
+          gh release upload "${GITHUB_REF_NAME}" SHA256SUMS \
+            --repo "${GITHUB_REPOSITORY}" \
+            --clobber
