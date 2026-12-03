@@ -89,6 +89,21 @@ The connector passes model IDs through to OpenCode. Compatibility depends on you
 
 Model IDs must use `provider/model` form. Use `handoff_models` for exact selectors.
 
+## Migrating from upstream `codex-opencode-executor`
+
+This repository is a community fork. The MCP server name (`codex-opencode-executor`), tool names, and most environment variables are unchanged.
+
+To migrate:
+
+1. Clone this repository and run `make build`.
+2. Point the Codex MCP command at the new binary.
+3. Keep your existing `CODEX_OPENCODE_EXECUTOR_*` environment variables.
+4. Restart Codex.
+
+The main behavioral difference is the OpenCode v2 compatibility layer (health, session create, prompt, messages, wait, interrupt, auth, idle detection). Legacy v1 fallbacks are retained.
+
+If you previously depended on the upstream default model `xai/grok-4.5`, set it explicitly; this project does not change your configured model.
+
 ## Reporting a compatibility issue
 
 Include:
