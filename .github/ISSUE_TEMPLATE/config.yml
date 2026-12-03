@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Questions and discussions
+    url: https://github.com/ZaydZaidan/Codex---Opencode-Connector/discussions
+    about: Ask questions, share setups, and discuss ideas with the community.
   - name: Documentation
     url: https://github.com/ZaydZaidan/Codex---Opencode-Connector/tree/main/docs
     about: Installation, configuration, workflows, troubleshooting, and the MCP tool reference.

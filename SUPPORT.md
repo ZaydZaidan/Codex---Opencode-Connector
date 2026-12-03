@@ -14,6 +14,7 @@ Most questions are answered in:
 
 | Topic | Where |
 | --- | --- |
+| Question / showcase | GitHub Discussions |
 | Bug | GitHub issue (bug report template) |
 | Feature idea | GitHub issue (feature request template) |
 | Security issue | [Private vulnerability report](SECURITY.md) |

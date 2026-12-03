@@ -286,6 +286,7 @@ PRs, bug reports, docs improvements, and compatibility reports are welcome.
 - Read [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - Run `make check` before opening a PR
 - Use the issue templates
+- Ask questions in [GitHub Discussions](https://github.com/ZaydZaidan/Codex---Opencode-Connector/discussions)
 - Please follow the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
 - See [`ROADMAP.md`](ROADMAP.md) for direction
 
