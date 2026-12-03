@@ -33,6 +33,13 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - Documentation rewritten for community use.
 - Repository packaged as a standalone source distribution with tests.
 
+### Performance
+
+- Replaced 100 ms message polling with OpenCode's session wait endpoint.
+  Connector CPU per handoff dropped from ~0.94 s to ~0.02 s in a measured run.
+- Added a no-timeout long-poll client for wait requests.
+- Added `scripts/bench-mcp.py` and a performance guide.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added

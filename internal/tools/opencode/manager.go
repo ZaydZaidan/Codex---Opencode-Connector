@@ -110,6 +110,12 @@ type jobClient interface {
 	Messages(context.Context, Location, string) (json.RawMessage, error)
 }
 
+// idleWaiter is an optional capability for clients that can block until a
+// session is idle. Using it avoids repeatedly fetching the full message list.
+type idleWaiter interface {
+	WaitForIdle(context.Context, Location, string) error
+}
+
 type Manager struct {
 	ctx             context.Context
 	client          jobClient
@@ -678,6 +684,42 @@ func (m *Manager) awaitOpenCodeFinished(ctx context.Context, job *Job) error {
 	if m.client == nil {
 		return nil
 	}
+
+	// Prefer the OpenCode wait endpoint. One long-poll is much cheaper than
+	// fetching the full message list every 100ms, especially for long tasks.
+	if waiter, ok := m.client.(idleWaiter); ok {
+		for attempt := 0; attempt < 3; attempt++ {
+			job.mu.Lock()
+			status := job.Status
+			loc := job.Location
+			sessionID := job.SessionID
+			job.mu.Unlock()
+			if status == JobCanceled || status == JobTimedOut {
+				return errors.New("job canceled before OpenCode session finished")
+			}
+			if err := waiter.WaitForIdle(ctx, loc, sessionID); err != nil {
+				break
+			}
+			msg, err := m.client.Messages(ctx, loc, sessionID)
+			if err == nil {
+				if isSessionFinishedJSON(msg) {
+					return nil
+				}
+				if !hasAnyMessages(msg) {
+					// Mocks and fully-inline responses return no messages.
+					return nil
+				}
+			}
+			// The wait endpoint can return immediately if it observes the
+			// session between queueing and starting. Retry briefly.
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			case <-time.After(100 * time.Millisecond):
+			}
+		}
+	}
+
 	ticker := time.NewTicker(100 * time.Millisecond)
 	defer ticker.Stop()
 	emptyChecks := 0
@@ -702,7 +744,7 @@ func (m *Manager) awaitOpenCodeFinished(ctx context.Context, job *Job) error {
 				// message almost immediately; give a short grace period so we
 				// do not declare an async prompt done before the agent starts.
 				emptyChecks++
-				if emptyChecks >= 10 {
+				if emptyChecks >= 5 {
 					return nil
 				}
 			} else {

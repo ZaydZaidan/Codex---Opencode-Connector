@@ -23,6 +23,7 @@ Start with the path that matches what you need.
 | [MCP tool reference](mcp-tools.md) | All 16 tools with parameters, returns, and caveats |
 | [Security model](security.md) | Trust boundaries, permission modes, secrets, prompt injection |
 | [Compatibility](compatibility.md) | Verified versions, endpoint matrix, known gaps |
+| [Performance](performance.md) | Measured CPU/RSS and why polling was replaced with wait |
 | [FAQ](faq.md) | Short answers to common questions |
 
 ## I want to contribute

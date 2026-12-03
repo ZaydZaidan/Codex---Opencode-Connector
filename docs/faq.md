@@ -109,6 +109,10 @@ Diffs are bounded to protect the orchestrator's context. Use `max_chars` on `han
 
 Yes. Use `OPENCODE_MODE=remote`, `OPENCODE_URL`, and `OPENCODE_PASSWORD`. Always protect the server with a strong password and a private network.
 
+## Why Go instead of Rust?
+
+The connector is a control plane; it spends most of its time waiting on the model provider and OpenCode. Go gives static binaries, easy cross-compilation, a mature MCP SDK, and compatibility with the upstream codebase. A Rust rewrite would be a large project for a small RSS gain and no meaningful wall-clock improvement. See [Performance](performance.md).
+
 ## What is the license?
 
 MIT. See [LICENSE](../LICENSE).

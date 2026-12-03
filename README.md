@@ -58,6 +58,7 @@ Codex  ── MCP/STDIO ──►  codex-opencode-executor  ── HTTP ──�
 | Worker output floods the orchestrator context | Compact, bounded results: status, final text, files, commits, diff stat |
 | Long tasks block the orchestrator | Durable jobs survive restarts and can be polled asynchronously |
 | Merging happens blindly | Nothing is merged automatically; Codex reviews and integrates |
+| Connector overhead competes with real work | One long-poll instead of 100 ms polling; measured ~0.02 s CPU per handoff |
 
 **Designed for:**
 
@@ -253,7 +254,7 @@ Pair it with the orchestrator rules in [`examples/AGENTS.snippet.md`](examples/A
 | [Quick start](docs/quickstart.md) | [Job lifecycle & isolation](docs/architecture.md#job-lifecycle) |
 | [Configuration](docs/configuration.md) | [MCP tool reference](docs/mcp-tools.md) |
 | [Orchestrator workflows](docs/workflows.md) | [Security model](docs/security.md) |
-| [Model routing](docs/model-routing.md) | [Compatibility](docs/compatibility.md) |
+| [Model routing](docs/model-routing.md) | [Performance](docs/performance.md) |
 | [Troubleshooting](docs/troubleshooting.md) | [FAQ](docs/faq.md) |
 | [Development](docs/development.md) | [Contributing](CONTRIBUTING.md) |
 

@@ -29,6 +29,7 @@ type Client struct {
 	apiClient        *api.Client
 	syncAPIClient    *api.Client
 	httpClient       *http.Client
+	longHTTPClient   *http.Client
 	syncTimeout      time.Duration
 	baseURL          string
 	defaultDirectory string
@@ -75,6 +76,7 @@ func NewClient(cfg Config, timeout time.Duration) (*Client, error) {
 		apiClient:        apiClient,
 		syncAPIClient:    syncAPIClient,
 		httpClient:       httpClient,
+		longHTTPClient:   syncHTTPClient,
 		syncTimeout:      syncTimeout,
 		baseURL:          strings.TrimRight(baseURL, "/"),
 		defaultDirectory: cfg.DefaultDirectory,
@@ -1313,6 +1315,12 @@ func (c *Client) Wait(ctx context.Context, _ Location, sessionID string) error {
 	return fmt.Errorf("wait for session (v1: %v; v2: %v)", v1Err, v2Err)
 }
 
+// WaitForIdle blocks until the OpenCode session is idle. It is an optional
+// capability used by the job manager to avoid polling message endpoints.
+func (c *Client) WaitForIdle(ctx context.Context, loc Location, sessionID string) error {
+	return c.Wait(ctx, loc, sessionID)
+}
+
 func (c *Client) waitV2(ctx context.Context, sessionID string) error {
 	if sessionID == "" {
 		return fmt.Errorf("session_id is required")
@@ -1326,7 +1334,7 @@ func (c *Client) waitV2(ctx context.Context, sessionID string) error {
 		return fmt.Errorf("create wait request: %w", err)
 	}
 	httpReq.Header.Set("Accept", "application/json")
-	res, err := c.httpClient.Do(httpReq)
+	res, err := c.longHTTPClient.Do(httpReq)
 	if err != nil {
 		return fmt.Errorf("POST /api/experimental/session/%s/wait: %w", sessionID, err)
 	}
@@ -1347,7 +1355,7 @@ func (c *Client) waitV1(ctx context.Context, sessionID string) error {
 	}
 	var params api.V2SessionWaitParams
 	params.SessionID = sessionID
-	res, err := c.apiClient.V2SessionWait(ctx, params)
+	res, err := c.syncAPIClient.V2SessionWait(ctx, params)
 	if err != nil {
 		return err
 	}
