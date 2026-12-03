@@ -57,12 +57,17 @@ jobs:
           base="codex-opencode-executor-${{ matrix.goos }}-${{ matrix.goarch }}"
           if [ "${{ matrix.archive }}" = "zip" ]; then
             zip "${base}.zip" "${base}.exe"
+            sha256sum "${base}.zip" > "${base}.zip.sha256"
           else
             tar -czf "${base}.tar.gz" "${base}"
+            sha256sum "${base}.tar.gz" > "${base}.tar.gz.sha256"
           fi
 
       - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*
+          files: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/*.sha256
           generate_release_notes: true
