@@ -50,6 +50,7 @@ Start with the path that matches what you need.
 | --- | --- |
 | [`scripts/install.sh`](../scripts/install.sh) | Build and install the binary |
 | [`scripts/verify-install.py`](../scripts/verify-install.py) | MCP health check from a shell |
+| [`scripts/bench-mcp.py`](../scripts/bench-mcp.py) | One-handoff CPU/RSS benchmark (Linux; consumes a model call) |
 
 ## Conventions used in these docs
 
