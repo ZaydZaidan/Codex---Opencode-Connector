@@ -29,7 +29,7 @@ Environment: Linux, local OpenCode `2.4.4`, model `opencode-go/deepseek-v4.1-fla
 | v0.1.0 (100 ms polling) | 0.94 s | 17.8 MB | 41.1 s |
 | Optimized wait path | **0.02 s** | **16.9 MB** | 17.4 s |
 
-Connector CPU dropped by roughly **47×**. Wall time is dominated by the worker/model and varies between runs; do not read the wall-time difference as a connector speedup.
+Connector CPU dropped from 0.94 s to 0.02 s in this run (~47×). Because wall time also differed, normalize by duration for a fairer comparison: about **23 ms vs 1.2 ms of connector CPU per wall-second** (~20× lower). The absolute per-handoff number depends on how long the worker runs.
 
 For context, `opencode serve` alone uses roughly **147 MB RSS** in the same environment. The connector is a small fraction of the stack.
 
