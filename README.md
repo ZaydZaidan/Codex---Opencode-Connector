@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/ZaydZaidan/Codex---Opencode-Connector/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ZaydZaidan/Codex---Opencode-Connector/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/ZaydZaidan/Codex---Opencode-Connector/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ZaydZaidan/Codex---Opencode-Connector?display_name=tag&sort=semver"></a>
   <a href="https://github.com/ZaydZaidan/Codex---Opencode-Connector/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-22c55e.svg"></a>
   <a href="https://go.dev/"><img alt="Go 1.26+" src="https://img.shields.io/badge/go-1.26%2B-00ADD8.svg"></a>
   <a href="https://opencode.ai/"><img alt="OpenCode v2" src="https://img.shields.io/badge/OpenCode-v2.x-111827.svg"></a>

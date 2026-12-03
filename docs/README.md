@@ -2,6 +2,8 @@
 
 Start with the path that matches what you need.
 
+> Bahasa Indonesia: [README.id.md](../README.id.md)
+
 ## I want to use it
 
 | Guide | What you get |
