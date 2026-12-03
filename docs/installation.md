@@ -204,7 +204,8 @@ Then delete the binary and, if you want, the state directories:
 
 ```bash
 rm -f ~/.local/bin/codex-opencode-executor
-rm -rf ~/.cache/codex-opencode-executor
+rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/codex-opencode-executor"   # Linux
+rm -rf "$HOME/Library/Caches/codex-opencode-executor"              # macOS
 ```
 
 The connector never stores provider API keys; OpenCode credentials are untouched.

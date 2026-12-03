@@ -286,6 +286,7 @@ PRs, bug reports, docs improvements, and compatibility reports are welcome.
 - Run `make check` before opening a PR
 - Use the issue templates
 - Please follow the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- See [`ROADMAP.md`](ROADMAP.md) for direction
 
 Good first issues:
 
