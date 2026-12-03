@@ -40,7 +40,7 @@
   </g>
 
   <text x="440" y="440" text-anchor="middle" fill="#F8FAFC" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" letter-spacing="-0.6">Codex</text>
-  <text x="440" y="474" text-anchor="middle" fill="#67E8F9" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="13" letter-spacing="3.4">ORCHESTRATOR</text>
+  <text x="440" y="474" text-anchor="middle" fill="#67E8F9" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="17" letter-spacing="3.2">ORCHESTRATOR</text>
 
   <!-- center connector -->
   <text x="800" y="286" text-anchor="middle" fill="#64748B" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="64" font-weight="300">×</text>
@@ -59,7 +59,7 @@
   </g>
 
   <text x="1160" y="440" text-anchor="middle" fill="#F8FAFC" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" letter-spacing="-0.6">OpenCode</text>
-  <text x="1160" y="474" text-anchor="middle" fill="#C4B5FD" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="13" letter-spacing="3.4">WORKER</text>
+  <text x="1160" y="474" text-anchor="middle" fill="#C4B5FD" font-family="'JetBrains Mono','SFMono-Regular',Consolas,monospace" font-size="17" letter-spacing="3.2">WORKER</text>
 
   <!-- bottom wordmark -->
   <path d="M560 510H1040" stroke="url(#accentLine)" stroke-width="1"/>
