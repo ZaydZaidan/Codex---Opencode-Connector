@@ -80,6 +80,18 @@ Gunakan handoff_execute untuk menambahkan fungsi add(a, b) di math.js,
 test node:test di math.test.js, jalankan test, lalu commit.
 ```
 
+## Arah sebaliknya: OpenCode → Codex
+
+Connector ini satu arah di level protokol (Codex mengatur, OpenCode bekerja), tapi agent OpenCode juga bisa mengakses Codex **langsung** tanpa komponen connector:
+
+- **Mesin yang sama:** panggil `codex exec` lewat shell untuk review/build sekali jalan (background untuk tugas panjang). Syarat: Codex CLI sudah login (ChatGPT OAuth atau `OPENAI_API_KEY`) dan ada git repository.
+- **Mesin lain:** SSH ke host yang punya Codex lalu jalankan `codex exec` di sana (`bash -lc` untuk PATH, `-c "mcp_servers={}"` agar MCP server lain tidak membunuh run, pin `--model` + reasoning effort). Ini cara yang terbukti untuk dapat keputusan dari model Codex yang tidak ada di katalog OpenCode lokal.
+- **Katalog native:** kalau katalog OpenCode kamu memang mencantumkan model keluarga Codex untuk provider kamu, pakai langsung — tapi verifikasi dulu, dan jangan melabeli model provider lain yang namanya mirip sebagai model Codex.
+
+Batasannya: katalog OpenCode dan login Codex CLI itu sistem berbeda dengan auth store terpisah; sandbox bubblewrap Codex bisa gagal membaca file tapi tetap menjawab (cek bukti file-nya, atau pakai metode salinan sekali pakai + manifest sha256); dan kuota itu nyata — ping `codex exec` satu baris saja terukur ~21 ribu token di setup terverifikasi, dalam bucket 5 jam + mingguan paket ChatGPT.
+
+Panduan lengkap (perintah persis + fakta terverifikasi): [`docs/opencode-to-codex.md`](docs/opencode-to-codex.md)
+
 ## Fitur utama
 
 - 16 tool MCP: health, models, sessions, create, fire, execute, check, review, cancel, workspace, diff, verify, cleanup, permission reply, question reply.
@@ -103,6 +115,7 @@ test node:test di math.test.js, jalankan test, lalu commit.
 | Routing model | [docs/model-routing.md](docs/model-routing.md) |
 | Troubleshooting | [docs/troubleshooting.md](docs/troubleshooting.md) |
 | FAQ | [docs/faq.md](docs/faq.md) |
+| OpenCode → Codex | [docs/opencode-to-codex.md](docs/opencode-to-codex.md) |
 
 ## Lisensi
 

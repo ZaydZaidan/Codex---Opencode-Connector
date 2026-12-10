@@ -189,6 +189,33 @@ sequenceDiagram
 
 Read more: [`docs/architecture.md`](docs/architecture.md)
 
+## The reverse direction: OpenCode → Codex
+
+This connector is one-way at the protocol level — Codex orchestrates, OpenCode
+works. But an OpenCode agent can also reach Codex **directly**, with no
+connector component involved:
+
+- **Same machine:** shell out to `codex exec` for one-shot reviews/builds
+  (background + poll for long tasks). Needs Codex CLI logged in (ChatGPT OAuth
+  or `OPENAI_API_KEY`) and a git repository.
+- **Another machine:** SSH to the host that has Codex and run
+  `codex exec` there (`bash -lc` for PATH, `-c "mcp_servers={}"` so unrelated
+  MCP servers cannot kill the run, pin `--model` and reasoning effort).
+  This is the proven way to get a decision from a Codex model that your local
+  OpenCode catalog does not list.
+- **Native catalog:** if your OpenCode catalog *does* list Codex-family
+  models for your providers, use them directly — but verify first, and never
+  relabel a different provider's similar model as the Codex one.
+
+Limitations that matter: OpenCode catalogs and the Codex CLI login are
+different systems with separate auth stores; Codex's bubblewrap sandbox can
+fail to read files while still answering (verify file evidence, or use the
+disposable-copy + sha256-manifest review method); and quota is real — even a
+one-line `codex exec` ping cost ~21k tokens in the verified setup, under
+5-hour + weekly ChatGPT-plan buckets.
+
+Full guide, with exact commands and verified facts: [`docs/opencode-to-codex.md`](docs/opencode-to-codex.md)
+
 ## The 16 MCP tools
 
 | Tool | What it does | Mutates? |
@@ -256,6 +283,7 @@ Pair it with the orchestrator rules in [`examples/AGENTS.snippet.md`](examples/A
 | [Orchestrator workflows](docs/workflows.md) | [Security model](docs/security.md) |
 | [Model routing](docs/model-routing.md) | [Performance](docs/performance.md) |
 | [Troubleshooting](docs/troubleshooting.md) | [FAQ](docs/faq.md) |
+| [OpenCode → Codex](docs/opencode-to-codex.md) | [Changelog](CHANGELOG.md) |
 | [Development](docs/development.md) | [Contributing](CONTRIBUTING.md) |
 
 ## Safety and permissions

@@ -14,6 +14,7 @@ Start with the path that matches what you need.
 | [Orchestrator workflows](workflows.md) | Task templates, async jobs, parallel workers, review, integration |
 | [Model routing](model-routing.md) | Peak/off-peak model selection and `AGENTS.md` rules |
 | [Troubleshooting](troubleshooting.md) | Health, auth, model, worktree, permission, and timeout fixes |
+| [Access Codex from OpenCode](opencode-to-codex.md) | Reverse direction: local/SSH `codex exec`, catalog and auth caveats, sandbox and quota limits |
 
 ## I want to understand it
 

@@ -7,7 +7,15 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- `docs/opencode-to-codex.md`: the reverse direction — how an OpenCode agent
+  accesses Codex without the connector (local `codex exec`, SSH to a Codex
+  host, native catalog models), plus verified limitations: catalog vs CLI
+  availability, separate auth stores, bubblewrap sandbox file-access
+  failures and the disposable-copy manifest method, the
+  `-c "mcp_servers={}"` kill-switch, and ChatGPT-plan quota/cost. Linked
+  from `README.md`, `README.id.md`, and the docs index.
 
 ## [0.2.0] - 2026-12-03
 
