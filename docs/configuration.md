@@ -21,7 +21,7 @@ The connector starts `opencode serve` as a child process on a random loopback po
 ```bash
 OPENCODE_MODE=remote
 OPENCODE_URL=http://127.0.0.1:4096
-OPENCODE_PASSWORD=choose-a-strong-password
+OPENCODE_PASSWORD=example-opencode-password-do-not-use
 ```
 
 Use remote mode when the OpenCode server should outlive the MCP process, run on another machine, or be shared.
@@ -29,7 +29,7 @@ Use remote mode when the OpenCode server should outlive the MCP process, run on 
 Start the server with:
 
 ```bash
-OPENCODE_SERVER_PASSWORD='choose-a-strong-password' \
+OPENCODE_SERVER_PASSWORD='example-opencode-password-do-not-use' \
   opencode serve --hostname 127.0.0.1 --port 4096
 ```
 
@@ -186,7 +186,7 @@ tool_timeout_sec = 900
 [mcp_servers.codex-opencode-executor.env]
 OPENCODE_MODE = "remote"
 OPENCODE_URL = "http://127.0.0.1:4096"
-OPENCODE_PASSWORD = "choose-a-strong-password"
+OPENCODE_PASSWORD = "example-opencode-password-do-not-use"
 CODEX_OPENCODE_EXECUTOR_DEFAULT_MODEL = "opencode-go/deepseek-v4.1-flash"
 ```
 

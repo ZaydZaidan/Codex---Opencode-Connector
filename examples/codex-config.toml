@@ -24,4 +24,4 @@ CODEX_OPENCODE_EXECUTOR_TOOLSET = "full"
 # Optional: remote OpenCode server instead of a managed local process.
 # OPENCODE_MODE = "remote"
 # OPENCODE_URL = "http://127.0.0.1:4096"
-# OPENCODE_PASSWORD = "choose-a-strong-password"
+# OPENCODE_PASSWORD = "example-opencode-password-do-not-use"
