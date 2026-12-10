@@ -117,7 +117,7 @@ Use this when you want the OpenCode server lifecycle managed separately (for exa
 Start the server:
 
 ```bash
-OPENCODE_SERVER_PASSWORD='choose-a-strong-password' \
+OPENCODE_SERVER_PASSWORD='example-opencode-password-do-not-use' \
   opencode serve --hostname 127.0.0.1 --port 4096
 ```
 
@@ -127,7 +127,7 @@ Register the connector:
 codex mcp add codex-opencode-executor \
   --env OPENCODE_MODE=remote \
   --env OPENCODE_URL=http://127.0.0.1:4096 \
-  --env OPENCODE_PASSWORD=choose-a-strong-password \
+  --env OPENCODE_PASSWORD=example-opencode-password-do-not-use \
   --env CODEX_OPENCODE_EXECUTOR_DEFAULT_MODEL=opencode-go/deepseek-v4.1-flash \
   -- "$(pwd)/bin/codex-opencode-executor"
 ```
